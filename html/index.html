@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MID MASTER — FRALEMY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081a21;color:#fff6da;font:16px Georgia,"Yu Mincho",serif;display:grid;place-items:center;height:100dvh}
+main{position:relative;width:min(100vw,177.777vh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+main::before,main::after{content:"";position:absolute;pointer-events:none;inset:0;backdrop-filter:blur(.34cqw);mask-image:linear-gradient(black,transparent 25%,transparent 72%,black);z-index:0}main::after{display:none}canvas{width:100%;image-rendering:pixelated;display:block}
+header,footer,aside,section{position:absolute;background:linear-gradient(120deg,#0b232af5,#12252be8);border:1px solid #d5b878;outline:2px solid #14242b;box-shadow:0 5px 20px #00172066;font-size:1.32cqw;letter-spacing:.07em;padding:1.1cqw 1.6cqw}
+header{top:4%;left:2.5%;width:24%}aside{top:4%;right:2.5%;text-align:right}footer{bottom:5%;left:2.5%;max-width:70%;line-height:1.7}
+b,small{color:#f4cc80}small{font-size:1.05cqw;letter-spacing:.18em}
+.health{height:1.55cqw;margin:.5cqw 0;border:1px solid #f0dcb2;border-radius:.35cqw;background:#071519;overflow:hidden}
+.health>div{height:100%;box-shadow:inset 0 .18cqw #ffffff40,inset 0 -.2cqw #0003}
+main:not(.battle) header{
+ width:max-content;min-width:29cqw;max-width:48cqw;
+ font:600 2.64cqw/1.15 "Segoe UI",Arial,sans-serif;
+ font-variant-numeric:lining-nums tabular-nums;letter-spacing:0
+}
+main:not(.battle) header .status-line{
+ display:flex;align-items:baseline;justify-content:space-between;gap:1.5cqw;
+ flex-wrap:wrap
+}
+main:not(.battle) header b{font-weight:inherit}
+main:not(.battle) header small{font-size:2.1cqw;letter-spacing:0}
+
+section{top:50%;left:50%;transform:translate(-50%,-50%);width:47%;text-align:center;padding:2cqw;line-height:1.85;white-space:pre-line}
+h1{font:normal 3.4cqw Georgia;letter-spacing:.12em;margin:.25em 0;color:#ffe5a0}
+.title-screen{width:59%;padding:1.45cqw 2.2cqw}
+.title-screen>small{display:none}
+.title-screen .intro{line-height:1.75}
+.msx-credit{margin-top:1cqw;font-size:1.15cqw;line-height:1.55}
+.msx-credit a{color:#ffe5a0}
+button{font:inherit;color:inherit;padding:.35em .9em;background:#102832de;border:1px solid #bea46d;cursor:pointer;margin:.25em}
+button:hover,button:focus{color:#192f31;background:#ffdd95}
+nav{position:absolute;right:2%;bottom:4%;font-size:1.25cqw}
+#pad{display:none;position:absolute;right:2%;bottom:17%;text-align:center;font-size:2.4cqw}
+@media(pointer:coarse){#pad{display:block}body{touch-action:none}}
+
+.battle::before,.battle nav,.battle aside,.battle footer,.battle #pad,.battle section small,.battle section br{display:none}
+.ending::before,.ending header,.ending aside,.ending footer,.ending nav,.ending #pad{display:none}
+.battle header{left:1.5%;top:2.5%;width:24.5%;padding:1cqw;font:600 1.85cqw/1.2 "Segoe UI",sans-serif;letter-spacing:0}
+.battle .status-line{display:flex;justify-content:space-between}
+.battle header small{font-size:1.45cqw;letter-spacing:0}
+.battle section{top:79%;transform:translateX(-50%);width:42%;height:19.5%;padding:.4cqw 1cqw;letter-spacing:0}
+.battle section:not([hidden]){display:grid;align-items:center}
+.battle button{margin:0;padding:.22cqw 1.4cqw;text-align:center;font-size:3.7cqw;line-height:1.05}
+.battle .choices{display:grid;gap:.35cqw}
+.battle-note,.received{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:.55cqw 1.5cqw;background:#071b29e8;font:600 2.2cqw/1.35 "Yu Gothic","Meiryo",sans-serif;pointer-events:none;animation:battle-fade 2.4s forwards}
+.battle-note{top:-40.5cqw}
+.battle-note strong{display:block;color:#ffe39b;font-size:2.45cqw}
+.received{bottom:calc(100% + 3cqw);padding:0;background:none;color:#ff7966;font:900 5.6cqw/1 Arial,sans-serif;-webkit-text-stroke:.55cqw #260f18;paint-order:stroke fill;text-shadow:0 .28cqw .25cqw #160b10}
+@keyframes battle-fade{0%,79%{opacity:1}100%{opacity:0}}
+
+
+.visiting{width:55%;padding:1.4cqw;white-space:normal;transform:translate(-50%,-50%) scale(1.5)}
+.visiting>small,.visiting>h1,.visiting>br{display:none}
+.conversation{display:flex;align-items:center;gap:2cqw;text-align:left;margin-bottom:1.2cqw}
+.conversation canvas{width:17cqw;border:1px solid #bf975d}
+.speech{position:relative;flex:1;background:#fff1cb;color:#28202b;padding:1.15cqw 1.55cqw;border-radius:.75cqw;line-height:1.7}
+.speech::before{content:"";position:absolute;right:100%;top:48%;border:.9cqw solid transparent;border-right-color:#fff1cb}
+.speech strong{display:block;color:#874021;margin-bottom:.3cqw;font-size:1.5cqw}
+.visiting:not(.speaking) .speech,.visiting:not(.speaking) button{opacity:0;pointer-events:none}
+.speaking .speech,.speaking button{animation:greet .18s ease-out}
+@keyframes greet{from{opacity:0;transform:translateY(.45cqw)}to{opacity:1;transform:none}}
+.visiting button{padding:.4em .65em}
+</style>
+<main><canvas width="720" height="405"></canvas><header></header><aside></aside><footer></footer>
+<nav><button data-k=" ">掘る ␣</button><button data-k="m">旅の記録 M</button></nav>
+<div id="pad"><button data-k="arrowup">▲</button><br><button data-k="arrowleft">◀</button><button data-k="arrowright">▶</button><br><button data-k="arrowdown">▼</button></div>
+<section hidden></section></main>
+<script src="data.js"></script><script src="game.js"></script><script src="cinema.js"></script><script src="scene.js"></script></html>
